@@ -5,6 +5,7 @@ import { CalculatorInputs } from "@/lib/types";
 import { defaultInputs } from "@/lib/defaults";
 import { countries } from "@/lib/countries";
 import { runCalculation } from "@/lib/financial-engine";
+import { Lang, langOptions, getTranslations } from "@/lib/translations";
 import InputPanel from "@/components/InputPanel";
 import ResultsSummary from "@/components/ResultsSummary";
 import NetWorthChart from "@/components/NetWorthChart";
@@ -14,7 +15,9 @@ import MortgageRateBadge from "@/components/MortgageRateBadge";
 
 export default function Home() {
   const [inputs, setInputs] = useState<CalculatorInputs>(defaultInputs);
+  const [lang, setLang] = useState<Lang>("en");
 
+  const t = useMemo(() => getTranslations(lang), [lang]);
   const country = countries[inputs.countryCode] ?? countries.FR;
 
   const results = useMemo(
@@ -40,7 +43,6 @@ export default function Home() {
   );
 
   const handleLiveRate = useCallback((rate: number) => {
-    // Auto-set the mortgage rate input to the live rate (rounded to nearest 0.125)
     setInputs((prev) => ({ ...prev, mortgageRate: Math.round(rate * 8) / 8 }));
   }, []);
 
@@ -50,15 +52,32 @@ export default function Home() {
       <header className="bg-white border-b border-gray-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
           <div>
-            <h1 className="text-xl font-bold text-gray-900">Rent or Buy Calculator</h1>
-            <p className="text-sm text-gray-500">
-              Compare the financial outcome of renting vs buying a home
-            </p>
+            <h1 className="text-xl font-bold text-gray-900">{t.title}</h1>
+            <p className="text-sm text-gray-500">{t.subtitle}</p>
           </div>
-          <MortgageRateBadge
-            countryCode={inputs.countryCode}
-            onRateLoaded={handleLiveRate}
-          />
+          <div className="flex items-center gap-3">
+            {/* Language toggle */}
+            <div className="flex rounded-lg border border-gray-200 overflow-hidden">
+              {langOptions.map((opt) => (
+                <button
+                  key={opt.code}
+                  onClick={() => setLang(opt.code)}
+                  className={`px-2.5 py-1 text-xs font-medium transition-colors ${
+                    lang === opt.code
+                      ? "bg-teal-600 text-white"
+                      : "bg-white text-gray-500 hover:bg-gray-50"
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+            <MortgageRateBadge
+              countryCode={inputs.countryCode}
+              onRateLoaded={handleLiveRate}
+              t={t}
+            />
+          </div>
         </div>
       </header>
 
@@ -73,30 +92,25 @@ export default function Home() {
                 country={country}
                 onChange={handleChange}
                 onCountryChange={handleCountryChange}
+                t={t}
               />
             </div>
           </aside>
 
           {/* Right: Results */}
           <div className="flex-1 space-y-4 min-w-0">
-            <ResultsSummary results={results} currency={country.currency} />
-            <NetWorthChart results={results} currency={country.currency} />
-            <RegulationsPanel country={country} />
+            <ResultsSummary results={results} currency={country.currency} t={t} />
+            <NetWorthChart results={results} currency={country.currency} t={t} />
+            <RegulationsPanel country={country} countryCode={inputs.countryCode} t={t} />
             <AssumptionsPanel
               inputs={inputs}
               results={results}
               country={country}
+              t={t}
             />
           </div>
         </div>
       </main>
-
-      {/* Footer */}
-      <footer className="border-t border-gray-200 bg-white mt-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 text-center text-sm text-gray-400">
-          Built with Next.js, TypeScript &amp; Recharts
-        </div>
-      </footer>
     </div>
   );
 }
