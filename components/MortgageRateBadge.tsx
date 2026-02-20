@@ -2,37 +2,66 @@
 
 import { useEffect, useState } from "react";
 
+const RATE_LABELS: Record<string, string> = {
+  FR: "FR fixed",
+  DE: "DE fixed",
+  NL: "NL fixed",
+  US: "US 30yr",
+};
+
+const SOURCE_COUNTRIES = new Set(["FR", "DE", "NL", "US"]);
+
 interface MortgageRateBadgeProps {
+  countryCode: string;
   onRateLoaded?: (rate: number) => void;
 }
 
-export default function MortgageRateBadge({ onRateLoaded }: MortgageRateBadgeProps) {
+export default function MortgageRateBadge({
+  countryCode,
+  onRateLoaded,
+}: MortgageRateBadgeProps) {
   const [rate, setRate] = useState<number | null>(null);
+  const [source, setSource] = useState<string>("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
 
   useEffect(() => {
+    if (!SOURCE_COUNTRIES.has(countryCode)) {
+      setRate(null);
+      setLoading(false);
+      setError(false);
+      return;
+    }
+
+    let cancelled = false;
+    setLoading(true);
+    setError(false);
+
     async function fetchRate() {
       try {
-        const res = await fetch("/api/mortgage-rate");
+        const res = await fetch(`/api/mortgage-rate?country=${countryCode}`);
+        if (cancelled) return;
         if (!res.ok) throw new Error("API error");
         const data = await res.json();
         if (data.rate) {
           setRate(data.rate);
+          setSource(data.source ?? "");
           onRateLoaded?.(data.rate);
         } else {
           setError(true);
         }
       } catch {
-        setError(true);
+        if (!cancelled) setError(true);
       } finally {
-        setLoading(false);
+        if (!cancelled) setLoading(false);
       }
     }
     fetchRate();
-    // Only fetch on mount
+    return () => { cancelled = true; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [countryCode]);
+
+  if (!SOURCE_COUNTRIES.has(countryCode)) return null;
 
   if (loading) {
     return (
@@ -52,11 +81,13 @@ export default function MortgageRateBadge({ onRateLoaded }: MortgageRateBadgePro
     );
   }
 
+  const label = RATE_LABELS[countryCode] ?? "fixed";
+
   return (
     <span className="inline-flex items-center gap-1.5 text-sm font-medium text-teal-700 bg-teal-50 px-2.5 py-1 rounded-full">
       <span className="w-2 h-2 bg-teal-500 rounded-full animate-pulse" />
-      {rate.toFixed(2)}% US 30yr
-      <span className="text-xs text-teal-500 font-normal">FRED</span>
+      {rate.toFixed(2)}% {label}
+      <span className="text-xs text-teal-500 font-normal">{source}</span>
     </span>
   );
 }
