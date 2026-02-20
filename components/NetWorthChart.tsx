@@ -46,8 +46,8 @@ export default function NetWorthChart({ results, currency }: NetWorthChartProps)
             width={60}
           />
           <Tooltip
-            formatter={(value: number, name: string) => [
-              formatCurrencyCompact(value, currency),
+            formatter={(value, name) => [
+              formatCurrencyCompact(Number(value), currency),
               name === "Buy" ? "Buying" : "Renting",
             ]}
             labelFormatter={(label) => label}
