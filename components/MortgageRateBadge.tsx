@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { TranslationStrings } from "@/lib/translations";
 
 const RATE_LABELS: Record<string, string> = {
   FR: "FR fixed",
@@ -14,11 +15,13 @@ const SOURCE_COUNTRIES = new Set(["FR", "DE", "NL", "US"]);
 interface MortgageRateBadgeProps {
   countryCode: string;
   onRateLoaded?: (rate: number) => void;
+  t: TranslationStrings;
 }
 
 export default function MortgageRateBadge({
   countryCode,
   onRateLoaded,
+  t,
 }: MortgageRateBadgeProps) {
   const [rate, setRate] = useState<number | null>(null);
   const [source, setSource] = useState<string>("");
