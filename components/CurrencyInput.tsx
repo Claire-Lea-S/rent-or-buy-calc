@@ -1,5 +1,7 @@
 "use client";
 
+import { useState, useRef } from "react";
+
 interface CurrencyInputProps {
   label: string;
   value: number;
@@ -9,6 +11,14 @@ interface CurrencyInputProps {
   max?: number;
   step?: number;
   tooltip?: string;
+}
+
+function formatWithSeparator(n: number): string {
+  return n.toLocaleString("en-US");
+}
+
+function stripFormatting(s: string): number {
+  return Number(s.replace(/[^0-9.-]/g, "")) || 0;
 }
 
 export default function CurrencyInput({
@@ -21,6 +31,30 @@ export default function CurrencyInput({
   step = 1000,
   tooltip,
 }: CurrencyInputProps) {
+  const [focused, setFocused] = useState(false);
+  const [rawText, setRawText] = useState("");
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  const handleFocus = () => {
+    setFocused(true);
+    setRawText(value === 0 ? "" : String(value));
+  };
+
+  const handleBlur = () => {
+    setFocused(false);
+    const parsed = Math.min(max, Math.max(min, stripFormatting(rawText)));
+    onChange(parsed);
+  };
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setRawText(e.target.value);
+  };
+
+  const handleStep = (direction: 1 | -1) => {
+    const next = Math.min(max, Math.max(min, value + step * direction));
+    onChange(next);
+  };
+
   return (
     <div className="space-y-1">
       <label className="text-sm font-medium text-gray-700 flex items-center gap-1">
@@ -34,19 +68,38 @@ export default function CurrencyInput({
           </span>
         )}
       </label>
-      <div className="relative">
+      <div className="relative flex">
         <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 text-sm">
           {currency}
         </span>
         <input
-          type="number"
-          value={value}
-          onChange={(e) => onChange(Number(e.target.value))}
-          min={min}
-          max={max}
-          step={step}
-          className="w-full pl-7 pr-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-teal-500"
+          ref={inputRef}
+          type="text"
+          inputMode="numeric"
+          value={focused ? rawText : formatWithSeparator(value)}
+          onChange={handleChange}
+          onFocus={handleFocus}
+          onBlur={handleBlur}
+          className="w-full pl-7 pr-14 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-teal-500"
         />
+        <div className="absolute right-1 top-1/2 -translate-y-1/2 flex flex-col">
+          <button
+            type="button"
+            tabIndex={-1}
+            onClick={() => handleStep(1)}
+            className="px-1.5 text-gray-400 hover:text-gray-600 text-xs leading-none"
+          >
+            &#9650;
+          </button>
+          <button
+            type="button"
+            tabIndex={-1}
+            onClick={() => handleStep(-1)}
+            className="px-1.5 text-gray-400 hover:text-gray-600 text-xs leading-none"
+          >
+            &#9660;
+          </button>
+        </div>
       </div>
     </div>
   );
