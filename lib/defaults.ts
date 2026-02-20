@@ -1,31 +1,31 @@
 import { CalculatorInputs } from "./types";
 
-/** Base defaults (US-centric, overridden per country) */
+/** Base defaults (France-centric, overridden per country) */
 export const defaultInputs: CalculatorInputs = {
-  countryCode: "US",
+  countryCode: "FR",
 
   // Property
-  homePrice: 400000,
+  homePrice: 300000,
   downPaymentPercent: 20,
   annualHomeAppreciation: 3,
-  annualPropertyTaxRate: 1.1,
-  annualHomeInsurance: 1800,
+  annualPropertyTaxRate: 0.8,
+  annualHomeInsurance: 500,
   annualMaintenancePercent: 1,
-  closingCostPercent: 3,
-  sellingCostPercent: 6,
+  closingCostPercent: 8,
+  sellingCostPercent: 5,
 
   // Mortgage
-  mortgageRate: 6.5,
-  mortgageTermYears: 30,
+  mortgageRate: 3.0,
+  mortgageTermYears: 20,
 
   // Rent
-  monthlyRent: 2000,
+  monthlyRent: 1100,
   annualRentGrowth: 3,
-  annualRentersInsurance: 300,
+  annualRentersInsurance: 150,
 
   // Financial
   annualInvestmentReturn: 7,
   annualInflation: 2.5,
-  marginalTaxRate: 24,
+  marginalTaxRate: 30,
   timeHorizonYears: 10,
 };
