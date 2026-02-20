@@ -18,7 +18,11 @@ async function fetchECBRate(countryCode: string) {
   if (!res.ok) return null;
 
   const data = await res.json();
-  const observations = data?.dataSets?.[0]?.series?.["0:0:0:0:0:0:0:0:0"]?.observations;
+  // The series key is always "0:0:0:..." with one zero per dimension (minus time)
+  const seriesObj = data?.dataSets?.[0]?.series;
+  if (!seriesObj) return null;
+  const firstKey = Object.keys(seriesObj)[0];
+  const observations = seriesObj[firstKey]?.observations;
   if (!observations) return null;
 
   // Get the last observation value
