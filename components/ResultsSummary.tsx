@@ -1,11 +1,13 @@
 "use client";
 
 import { CalculatorResults } from "@/lib/types";
-import { formatCurrency, formatBreakeven, formatMonthly } from "@/lib/formatters";
+import { formatCurrency } from "@/lib/formatters";
+import { TranslationStrings } from "@/lib/translations";
 
 interface ResultsSummaryProps {
   results: CalculatorResults;
   currency: string;
+  t: TranslationStrings;
 }
 
 function Card({
@@ -39,32 +41,36 @@ function Card({
   );
 }
 
-export default function ResultsSummary({ results, currency }: ResultsSummaryProps) {
+export default function ResultsSummary({ results, currency, t }: ResultsSummaryProps) {
   const buyWins = results.finalBuyerNetWorth > results.finalRenterNetWorth;
   const diff = Math.abs(results.finalBuyerNetWorth - results.finalRenterNetWorth);
 
   return (
     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
       <Card
-        title="Breakeven"
-        value={formatBreakeven(results.breakevenYear)}
+        title={t.breakeven}
+        value={
+          results.breakevenYear
+            ? t.yearN.replace("{0}", String(results.breakevenYear))
+            : t.never
+        }
         subtitle={
           results.breakevenYear
-            ? `Buying wins after year ${results.breakevenYear}`
-            : "Renting wins for this horizon"
+            ? t.buyingWinsAfter.replace("{0}", String(results.breakevenYear))
+            : t.rentingWinsHorizon
         }
         accent={results.breakevenYear ? "teal" : "orange"}
       />
       <Card
-        title="Net Worth Advantage"
+        title={t.netWorthAdvantage}
         value={formatCurrency(diff, currency)}
-        subtitle={buyWins ? "Buying builds more wealth" : "Renting builds more wealth"}
+        subtitle={buyWins ? t.buyingBuildsWealth : t.rentingBuildsWealth}
         accent={buyWins ? "teal" : "orange"}
       />
       <Card
-        title="Monthly Costs (Yr 1)"
-        value={formatMonthly(results.monthlyBuyerCost, currency)}
-        subtitle={`vs ${formatMonthly(results.monthlyRenterCost, currency)} renting`}
+        title={t.monthlyCostsYr1}
+        value={formatCurrency(results.monthlyBuyerCost, currency) + t.perMonth}
+        subtitle={t.vsRenting.replace("{0}", formatCurrency(results.monthlyRenterCost, currency) + t.perMonth)}
         accent="gray"
       />
     </div>
