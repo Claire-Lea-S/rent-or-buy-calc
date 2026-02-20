@@ -15,7 +15,7 @@ import MortgageRateBadge from "@/components/MortgageRateBadge";
 export default function Home() {
   const [inputs, setInputs] = useState<CalculatorInputs>(defaultInputs);
 
-  const country = countries[inputs.countryCode] ?? countries.US;
+  const country = countries[inputs.countryCode] ?? countries.FR;
 
   const results = useMemo(
     () => runCalculation(inputs, country),
@@ -40,10 +40,8 @@ export default function Home() {
   );
 
   const handleLiveRate = useCallback((rate: number) => {
-    setInputs((prev) => {
-      if (prev.countryCode !== "US") return prev;
-      return { ...prev, mortgageRate: Math.round(rate * 8) / 8 };
-    });
+    // Auto-set the mortgage rate input to the live rate (rounded to nearest 0.125)
+    setInputs((prev) => ({ ...prev, mortgageRate: Math.round(rate * 8) / 8 }));
   }, []);
 
   return (
@@ -57,7 +55,10 @@ export default function Home() {
               Compare the financial outcome of renting vs buying a home
             </p>
           </div>
-          <MortgageRateBadge onRateLoaded={handleLiveRate} />
+          <MortgageRateBadge
+            countryCode={inputs.countryCode}
+            onRateLoaded={handleLiveRate}
+          />
         </div>
       </header>
 
