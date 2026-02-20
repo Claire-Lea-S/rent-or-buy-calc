@@ -13,15 +13,17 @@ import {
 } from "recharts";
 import { CalculatorResults } from "@/lib/types";
 import { formatCurrencyCompact } from "@/lib/formatters";
+import { TranslationStrings } from "@/lib/translations";
 
 interface NetWorthChartProps {
   results: CalculatorResults;
   currency: string;
+  t: TranslationStrings;
 }
 
-export default function NetWorthChart({ results, currency }: NetWorthChartProps) {
+export default function NetWorthChart({ results, currency, t }: NetWorthChartProps) {
   const data = results.yearlyData.map((d) => ({
-    year: `Yr ${d.year}`,
+    year: `${t.yrPrefix} ${d.year}`,
     yearNum: d.year,
     Buy: Math.round(d.buyerNetWorth),
     Rent: Math.round(d.renterNetWorth),
@@ -29,7 +31,7 @@ export default function NetWorthChart({ results, currency }: NetWorthChartProps)
 
   return (
     <div className="bg-white rounded-xl border border-gray-200 p-4">
-      <h2 className="text-sm font-semibold text-gray-700 mb-4">Net Worth Over Time</h2>
+      <h2 className="text-sm font-semibold text-gray-700 mb-4">{t.netWorthOverTime}</h2>
       <ResponsiveContainer width="100%" height={320}>
         <LineChart data={data} margin={{ top: 5, right: 10, left: 10, bottom: 5 }}>
           <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
@@ -48,7 +50,7 @@ export default function NetWorthChart({ results, currency }: NetWorthChartProps)
           <Tooltip
             formatter={(value, name) => [
               formatCurrencyCompact(Number(value), currency),
-              name === "Buy" ? "Buying" : "Renting",
+              name === "Buy" ? t.buying : t.renting,
             ]}
             labelFormatter={(label) => label}
             contentStyle={{
@@ -58,16 +60,16 @@ export default function NetWorthChart({ results, currency }: NetWorthChartProps)
             }}
           />
           <Legend
-            formatter={(value) => (value === "Buy" ? "Buying" : "Renting")}
+            formatter={(value) => (value === "Buy" ? t.buying : t.renting)}
             wrapperStyle={{ fontSize: "13px" }}
           />
           {results.breakevenYear && (
             <ReferenceLine
-              x={`Yr ${results.breakevenYear}`}
+              x={`${t.yrPrefix} ${results.breakevenYear}`}
               stroke="#9ca3af"
               strokeDasharray="4 4"
               label={{
-                value: "Breakeven",
+                value: t.breakevenLabel,
                 position: "top",
                 fill: "#6b7280",
                 fontSize: 11,
