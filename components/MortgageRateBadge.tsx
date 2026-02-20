@@ -79,7 +79,7 @@ export default function MortgageRateBadge({
     return (
       <span className="inline-flex items-center gap-1.5 text-sm text-gray-400">
         <span className="w-2 h-2 bg-gray-300 rounded-full" />
-        Rate unavailable
+        {t.rateUnavailable}
       </span>
     );
   }
