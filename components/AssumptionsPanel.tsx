@@ -3,17 +3,20 @@
 import { useState } from "react";
 import { CalculatorInputs, CalculatorResults, CountryConfig } from "@/lib/types";
 import { formatCurrency, formatPercent } from "@/lib/formatters";
+import { TranslationStrings } from "@/lib/translations";
 
 interface AssumptionsPanelProps {
   inputs: CalculatorInputs;
   results: CalculatorResults;
   country: CountryConfig;
+  t: TranslationStrings;
 }
 
 export default function AssumptionsPanel({
   inputs,
   results,
   country,
+  t,
 }: AssumptionsPanelProps) {
   const [open, setOpen] = useState(false);
 
