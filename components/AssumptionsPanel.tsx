@@ -50,7 +50,7 @@ export default function AssumptionsPanel({
         onClick={() => setOpen(!open)}
         className="w-full flex items-center justify-between p-4 text-sm font-semibold text-gray-700 hover:bg-gray-50 rounded-xl transition-colors"
       >
-        <span>Derived Assumptions</span>
+        <span>{t.derivedAssumptions}</span>
         <span className={`transition-transform ${open ? "rotate-180" : ""}`}>
           &#9662;
         </span>
