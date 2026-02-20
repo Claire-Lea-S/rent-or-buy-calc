@@ -1,6 +1,7 @@
 "use client";
 
 import { CalculatorInputs, CountryConfig } from "@/lib/types";
+import { TranslationStrings } from "@/lib/translations";
 import { countryList } from "@/lib/countries";
 import SliderInput from "./SliderInput";
 import CurrencyInput from "./CurrencyInput";
@@ -11,6 +12,7 @@ interface InputPanelProps {
   country: CountryConfig;
   onChange: (patch: Partial<CalculatorInputs>) => void;
   onCountryChange: (code: string) => void;
+  t: TranslationStrings;
 }
 
 function SectionHeader({ title }: { title: string }) {
@@ -26,13 +28,14 @@ export default function InputPanel({
   country,
   onChange,
   onCountryChange,
+  t,
 }: InputPanelProps) {
   const c = country.currency;
 
   return (
     <div className="space-y-1">
       {/* Country selector */}
-      <SectionHeader title="Country" />
+      <SectionHeader title={t.sectionCountry} />
       <div className="grid grid-cols-3 gap-1.5">
         {countryList.map((cc) => (
           <button
@@ -50,9 +53,9 @@ export default function InputPanel({
       </div>
 
       {/* Property */}
-      <SectionHeader title="Property" />
+      <SectionHeader title={t.sectionProperty} />
       <CurrencyInput
-        label="Home Price"
+        label={t.homePrice}
         value={inputs.homePrice}
         onChange={(v) => onChange({ homePrice: v })}
         currency={c}
@@ -60,26 +63,26 @@ export default function InputPanel({
         max={5000000}
       />
       <SliderInput
-        label="Down Payment"
+        label={t.downPayment}
         value={inputs.downPaymentPercent}
         onChange={(v) => onChange({ downPaymentPercent: v })}
         min={0}
         max={100}
         step={1}
         suffix="%"
-        tooltip="Percentage of home price paid upfront"
+        tooltip={t.tipDownPayment}
       />
       <PercentInput
-        label="Home Appreciation"
+        label={t.homeAppreciation}
         value={inputs.annualHomeAppreciation}
         onChange={(v) => onChange({ annualHomeAppreciation: v })}
         min={-5}
         max={15}
         step={0.5}
-        tooltip="Expected annual home value growth"
+        tooltip={t.tipAppreciation}
       />
       <PercentInput
-        label="Property Tax Rate"
+        label={t.propertyTaxRate}
         value={inputs.annualPropertyTaxRate}
         onChange={(v) => onChange({ annualPropertyTaxRate: v })}
         min={0}
@@ -87,7 +90,7 @@ export default function InputPanel({
         step={0.1}
       />
       <CurrencyInput
-        label="Home Insurance (annual)"
+        label={t.homeInsurance}
         value={inputs.annualHomeInsurance}
         onChange={(v) => onChange({ annualHomeInsurance: v })}
         currency={c}
@@ -95,19 +98,19 @@ export default function InputPanel({
         max={20000}
       />
       <PercentInput
-        label="Maintenance"
+        label={t.maintenance}
         value={inputs.annualMaintenancePercent}
         onChange={(v) => onChange({ annualMaintenancePercent: v })}
         min={0}
         max={5}
         step={0.1}
-        tooltip="Annual maintenance as % of home value"
+        tooltip={t.tipMaintenance}
       />
 
       {/* Mortgage */}
-      <SectionHeader title="Mortgage" />
+      <SectionHeader title={t.sectionMortgage} />
       <PercentInput
-        label="Mortgage Rate"
+        label={t.mortgageRate}
         value={inputs.mortgageRate}
         onChange={(v) => onChange({ mortgageRate: v })}
         min={0}
@@ -115,37 +118,37 @@ export default function InputPanel({
         step={0.125}
       />
       <SliderInput
-        label="Loan Term"
+        label={t.loanTerm}
         value={inputs.mortgageTermYears}
         onChange={(v) => onChange({ mortgageTermYears: v })}
         min={5}
         max={40}
         step={5}
-        suffix=" yr"
+        suffix={t.yr}
       />
       <PercentInput
-        label="Closing Costs"
+        label={t.closingCosts}
         value={inputs.closingCostPercent}
         onChange={(v) => onChange({ closingCostPercent: v })}
         min={0}
         max={15}
         step={0.5}
-        tooltip="One-time purchase costs (% of home price)"
+        tooltip={t.tipClosingCosts}
       />
       <PercentInput
-        label="Selling Costs"
+        label={t.sellingCosts}
         value={inputs.sellingCostPercent}
         onChange={(v) => onChange({ sellingCostPercent: v })}
         min={0}
         max={15}
         step={0.5}
-        tooltip="Agent fees, transfer taxes when selling"
+        tooltip={t.tipSellingCosts}
       />
 
       {/* Rent */}
-      <SectionHeader title="Rent" />
+      <SectionHeader title={t.sectionRent} />
       <CurrencyInput
-        label="Monthly Rent"
+        label={t.monthlyRent}
         value={inputs.monthlyRent}
         onChange={(v) => onChange({ monthlyRent: v })}
         currency={c}
@@ -153,7 +156,7 @@ export default function InputPanel({
         max={20000}
       />
       <PercentInput
-        label="Annual Rent Growth"
+        label={t.annualRentGrowth}
         value={inputs.annualRentGrowth}
         onChange={(v) => onChange({ annualRentGrowth: v })}
         min={0}
@@ -161,7 +164,7 @@ export default function InputPanel({
         step={0.5}
       />
       <CurrencyInput
-        label="Renter's Insurance (annual)"
+        label={t.rentersInsurance}
         value={inputs.annualRentersInsurance}
         onChange={(v) => onChange({ annualRentersInsurance: v })}
         currency={c}
@@ -170,18 +173,18 @@ export default function InputPanel({
       />
 
       {/* Financial */}
-      <SectionHeader title="Financial Assumptions" />
+      <SectionHeader title={t.sectionFinancial} />
       <PercentInput
-        label="Investment Return"
+        label={t.investmentReturn}
         value={inputs.annualInvestmentReturn}
         onChange={(v) => onChange({ annualInvestmentReturn: v })}
         min={0}
         max={15}
         step={0.5}
-        tooltip="Expected annual return on renter's investments"
+        tooltip={t.tipInvestmentReturn}
       />
       <PercentInput
-        label="Marginal Tax Rate"
+        label={t.marginalTaxRate}
         value={inputs.marginalTaxRate}
         onChange={(v) => onChange({ marginalTaxRate: v })}
         min={0}
@@ -189,13 +192,13 @@ export default function InputPanel({
         step={1}
       />
       <SliderInput
-        label="Time Horizon"
+        label={t.timeHorizon}
         value={inputs.timeHorizonYears}
         onChange={(v) => onChange({ timeHorizonYears: v })}
         min={1}
         max={40}
         step={1}
-        suffix=" yr"
+        suffix={t.yr}
       />
     </div>
   );
