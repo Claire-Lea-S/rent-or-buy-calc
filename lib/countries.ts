@@ -323,12 +323,12 @@ const netherlands: CountryConfig = {
 // ── Registry ───────────────────────────────────────────────────────
 
 export const countries: Record<string, CountryConfig> = {
-  US: usa,
-  DE: germany,
-  UK: uk,
-  CA: canada,
   FR: france,
+  DE: germany,
   NL: netherlands,
+  UK: uk,
+  US: usa,
+  CA: canada,
 };
 
 export const countryList = Object.values(countries);
