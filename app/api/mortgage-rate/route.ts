@@ -1,12 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 
 // ── ECB Statistical Data Warehouse (free, no key) ──────────────────
-// MFI Interest Rate stats: new business housing loans, >10yr initial fixation
-// This is the most relevant rate for typical FR/DE/NL fixed-rate mortgages
+// MFI Interest Rate stats: housing loans to households, >10yr fixation (new business)
+// A2C = lending for house purchase, P = >10yr fixation, 2250 = housing loans
 const ECB_SERIES_MAP: Record<string, string> = {
-  FR: "MIR.M.FR.B.A2B.A.R.A.2260.EUR.N",
-  DE: "MIR.M.DE.B.A2B.A.R.A.2260.EUR.N",
-  NL: "MIR.M.NL.B.A2B.A.R.A.2260.EUR.N",
+  FR: "M.FR.B.A2C.P.R.A.2250.EUR.N",
+  DE: "M.DE.B.A2C.P.R.A.2250.EUR.N",
+  NL: "M.NL.B.A2C.P.R.A.2250.EUR.N",
 };
 
 async function fetchECBRate(countryCode: string) {
