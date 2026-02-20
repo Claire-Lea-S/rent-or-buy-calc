@@ -28,20 +28,20 @@ export default function AssumptionsPanel({
   const totalUpfront = downPayment + closingCosts + purchaseTax;
 
   const rows = [
-    ["Down Payment", formatCurrency(downPayment, c)],
-    ["Loan Amount", formatCurrency(loanAmount, c)],
-    ["Closing Costs", formatCurrency(closingCosts, c)],
-    ["Purchase/Transfer Tax", formatCurrency(purchaseTax, c)],
-    ["Total Upfront (Buyer)", formatCurrency(totalUpfront, c)],
-    ["Monthly P&I Payment", formatCurrency(results.monthlyMortgagePayment, c)],
-    ["Total Interest Paid", formatCurrency(results.totalInterestPaid, c)],
-    ["PMI Applies", inputs.downPaymentPercent < 20 ? "Yes" : "No"],
+    [t.aDownPayment, formatCurrency(downPayment, c)],
+    [t.aLoanAmount, formatCurrency(loanAmount, c)],
+    [t.aClosingCosts, formatCurrency(closingCosts, c)],
+    [t.aPurchaseTransferTax, formatCurrency(purchaseTax, c)],
+    [t.aTotalUpfront, formatCurrency(totalUpfront, c)],
+    [t.aMonthlyPI, formatCurrency(results.monthlyMortgagePayment, c)],
+    [t.aTotalInterest, formatCurrency(results.totalInterestPaid, c)],
+    [t.aPMI, inputs.downPaymentPercent < 20 ? t.yes : t.no],
     [
-      "Mortgage Interest Deductible",
-      country.mortgageInterestDeductible ? "Yes" : "No",
+      t.aMortgageDeductible,
+      country.mortgageInterestDeductible ? t.yes : t.no,
     ],
-    ["Renter Initial Investment", formatCurrency(totalUpfront, c)],
-    ["Investment Return", formatPercent(inputs.annualInvestmentReturn)],
+    [t.aRenterInvestment, formatCurrency(totalUpfront, c)],
+    [t.aInvestmentReturn, formatPercent(inputs.annualInvestmentReturn)],
   ];
 
   return (
