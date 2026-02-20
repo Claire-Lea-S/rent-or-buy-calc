@@ -13,7 +13,7 @@ async function fetchECBRate(countryCode: string) {
   const series = ECB_SERIES_MAP[countryCode];
   if (!series) return null;
 
-  const url = `https://data-api.ecb.europa.eu/service/data/MIR/${series.replace("MIR.", "")}?lastNObservations=1&format=jsondata`;
+  const url = `https://data-api.ecb.europa.eu/service/data/MIR/${series}?lastNObservations=1&format=jsondata`;
   const res = await fetch(url, { next: { revalidate: 86400 } }); // cache 24hr (monthly data)
   if (!res.ok) return null;
 
